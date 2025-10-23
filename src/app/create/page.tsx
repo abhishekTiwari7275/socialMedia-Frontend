@@ -1,6 +1,5 @@
 'use client'
 import { useState, useRef } from 'react'
-import ImageCropper from '../../components/ImageCropper'
 
 export default function CreateFeedPage() {
   const [text, setText] = useState('')
