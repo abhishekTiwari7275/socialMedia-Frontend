@@ -48,7 +48,11 @@ export default function Page() {
     }
   }
 
-  useEffect(() => { fetchFeeds() }, [])
+// Fix:
+useEffect(() => {
+  fetchFeeds()
+}, [fetchFeeds])
+
 
   return (
     <>

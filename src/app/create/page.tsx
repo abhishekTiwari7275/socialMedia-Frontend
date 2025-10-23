@@ -1,5 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
+import Image from 'next/image'
 
 export default function CreateFeedPage() {
   const [text, setText] = useState('')
@@ -7,13 +8,12 @@ export default function CreateFeedPage() {
   const [submitting, setSubmitting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
-  // Add new images to the array
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (!files) return
     const newImages = Array.from(files)
     setImages(prev => [...prev, ...newImages])
-    e.target.value = '' // reset input so same files can be selected again
+    e.target.value = ''
   }
 
   const handleSubmit = async () => {
@@ -56,7 +56,6 @@ export default function CreateFeedPage() {
         className="create-feed-textarea"
       />
 
-      {/* Hidden file input */}
       <input
         type="file"
         accept="image/*"
@@ -66,7 +65,6 @@ export default function CreateFeedPage() {
         style={{ display: 'none' }}
       />
 
-      {/* Single interactive button */}
       <button
         className="choose-image-btn"
         type="button"
@@ -75,14 +73,15 @@ export default function CreateFeedPage() {
         Choose Images
       </button>
 
-      {/* Preview selected images */}
       {images.length > 0 && (
         <div className="selected-images">
           {images.map((img, idx) => (
-            <img
+            <Image
               key={idx}
               src={URL.createObjectURL(img)}
               alt={`selected-${idx}`}
+              width={150}
+              height={150}
               className="selected-image"
             />
           ))}
