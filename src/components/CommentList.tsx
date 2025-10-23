@@ -7,20 +7,27 @@ export default function CommentList({ feedId }: Props) {
   const [comments, setComments] = useState<{ id: string; text: string }[]>([])
   const [text, setText] = useState('')
 
-  useEffect(() => { fetchComments() }, [])
+  useEffect(() => { 
+    const fetchComments = async () => {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/feeds/${feedId}/comments`)
+      const data = await res.json()
+      setComments(data)
+    }
 
-  const fetchComments = async () => {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/feeds/${feedId}/comments`)
-    const data = await res.json()
-    setComments(data)
-  }
+    fetchComments()
+  }, [feedId]) // only depends on feedId
 
   const addComment = async () => {
     await fetch(`${process.env.NEXT_PUBLIC_API_URL}/feeds/${feedId}/comments`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, userId: 'test-user' })
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, userId: 'test-user' })
     })
     setText('')
-    fetchComments()
+    // refetch after adding
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/feeds/${feedId}/comments`)
+    const data = await res.json()
+    setComments(data)
   }
 
   return (

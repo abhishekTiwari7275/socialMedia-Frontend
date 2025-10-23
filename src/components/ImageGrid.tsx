@@ -100,7 +100,10 @@
 // }
 
 
+
+'use client'
 import React, { useRef } from 'react'
+import Image from 'next/image'
 
 type Props = { images?: string[]; text?: string; textBelow?: boolean }
 
@@ -126,18 +129,24 @@ export default function ImageGrid({ images = [], text, textBelow = false }: Prop
 
       {images.length > 0 && (
         <div className="slider-wrapper">
-          <button className="scroll-btn left" onClick={scrollPrev}>&lt;</button>
+          <button className="scroll-btn left" onClick={scrollPrev}>
+            &lt;
+          </button>
           <div className="image-slider" ref={scrollRef}>
             {images.map((src, idx) => (
-              <img
+              <Image
                 key={idx}
                 src={`${process.env.NEXT_PUBLIC_API_URL}/uploads/${src}`}
                 alt={`img-${idx}`}
+                width={IMAGE_WIDTH}
+                height={300}
                 className="slider-image"
               />
             ))}
           </div>
-          <button className="scroll-btn right" onClick={scrollNext}>&gt;</button>
+          <button className="scroll-btn right" onClick={scrollNext}>
+            &gt;
+          </button>
         </div>
       )}
 
@@ -156,8 +165,8 @@ export default function ImageGrid({ images = [], text, textBelow = false }: Prop
 
         .slider-wrapper {
           position: relative;
-          width: ${IMAGE_WIDTH}px; /* Container width = 1 image */
-          margin: 0 auto; /* Center it */
+          width: ${IMAGE_WIDTH}px;
+          margin: 0 auto;
         }
 
         .image-slider {
@@ -165,17 +174,14 @@ export default function ImageGrid({ images = [], text, textBelow = false }: Prop
           overflow-x: auto;
           scroll-snap-type: x mandatory;
           gap: 8px;
-          scrollbar-width: none; /* Firefox */
+          scrollbar-width: none;
         }
         .image-slider::-webkit-scrollbar {
-          display: none; /* Chrome/Safari */
+          display: none;
         }
 
         .slider-image {
           flex: 0 0 auto;
-          width: ${IMAGE_WIDTH}px;
-          height: 300px;
-          object-fit: cover;
           border-radius: 12px;
           scroll-snap-align: start;
         }
@@ -184,7 +190,7 @@ export default function ImageGrid({ images = [], text, textBelow = false }: Prop
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
-          background: rgba(0,0,0,0.4);
+          background: rgba(0, 0, 0, 0.4);
           color: #fff;
           border: none;
           border-radius: 50%;
@@ -194,8 +200,12 @@ export default function ImageGrid({ images = [], text, textBelow = false }: Prop
           font-weight: bold;
           z-index: 2;
         }
-        .scroll-btn.left { left: -16px; }
-        .scroll-btn.right { right: -16px; }
+        .scroll-btn.left {
+          left: -16px;
+        }
+        .scroll-btn.right {
+          right: -16px;
+        }
       `}</style>
     </div>
   )
